@@ -2245,7 +2245,9 @@ mod terminal_contracts {
             "daemon logs",
             "daemon status",
             "connect codex",
+            "connect antigravity",
             "disconnect cursor",
+            "disconnect agy",
             "bench --output local",
         ] {
             let cli = Cli::try_parse_from(
@@ -2319,6 +2321,7 @@ mod terminal_contracts {
             HostKind::Codex,
             HostKind::Cursor,
             HostKind::OpenCode,
+            HostKind::Antigravity,
         ] {
             let temp = tempfile::tempdir().unwrap();
             let path = temp.path().join("config");
@@ -2398,6 +2401,12 @@ mod terminal_contracts {
             );
             assert_eq!(fs::read_to_string(&path).unwrap(), custom);
         }
+        assert!(
+            HostKind::Antigravity
+                .default_path()
+                .unwrap()
+                .ends_with(Path::new(".gemini").join("config").join("mcp_config.json"))
+        );
     }
     #[derive(Default)]
     struct Recorder(Mutex<Vec<IpcRequest>>);
